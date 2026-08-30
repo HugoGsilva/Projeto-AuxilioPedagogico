@@ -1,4 +1,4 @@
-/** Contas seed do ambiente de homologação (packages/db/src/seed.ts). */
+/** Contas seed do ambiente de homologação (packages/db/src/seed-dev.ts). */
 
 export type RoleKey = "director" | "it_admin" | "pedagogue" | "teacher";
 

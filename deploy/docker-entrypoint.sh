@@ -18,8 +18,8 @@ echo "[api] perguntas padrão do estudo de caso (idempotente; só com a tabela v
 bun packages/db/src/seed-questions.ts
 
 if [ "${ALLOW_SEED:-false}" = "true" ]; then
-  echo "[api] ALLOW_SEED=true — seed idempotente"
-  bun packages/db/src/seed.ts
+  echo "[api] ALLOW_SEED=true — fixtures de dev/homologação (seed-dev, idempotente)"
+  bun packages/db/src/seed-dev.ts
 fi
 
 echo "[api] bootstrap da diretora (BOOTSTRAP_DIRECTOR_*, idempotente)"
