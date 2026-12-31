@@ -1,9 +1,17 @@
 /**
- * Seed de usuários/alunos (fixtures de dev). As perguntas padrão do estudo de
- * caso vêm do seed universal (`default-questions.ts`), reusado aqui.
+ * Fixtures de DESENVOLVIMENTO/HOMOLOGAÇÃO: usuários fictícios (`seed_*`), alunos
+ * de exemplo (Ana Clara, Bruno), atribuição e `pdf_settings` de amostra.
+ *
+ * NUNCA roda no deploy real da escola (#76). O stack de produção não define
+ * `ALLOW_SEED`, então o entrypoint pula este script — a escola nasce só com a
+ * conta-mãe da diretora (`bootstrap-director.ts`) e as perguntas padrão
+ * (`seed-questions.ts`). Aqui ficam apenas dados descartáveis.
+ *
+ * As perguntas padrão do estudo de caso vêm do seed universal
+ * (`default-questions.ts`), reusado abaixo.
  *
  * Uso local: `bun run db:seed` (Postgres no ar + schema aplicado).
- * Na VPS: ALLOW_SEED=true e SEED_PASSWORD no stack (idempotente).
+ * Stack de teste (VPS): ALLOW_SEED=true e SEED_PASSWORD no stack (idempotente).
  *
  * Local sem SEED_PASSWORD: senha padrão `Dev@12345`.
  */
@@ -61,7 +69,7 @@ async function seed() {
   const allowSeed = process.env.ALLOW_SEED === "true";
   if (process.env.NODE_ENV === "production" && !allowSeed) {
     throw new Error(
-      "db:seed recusado em produção. Defina ALLOW_SEED=true para o bootstrap da VPS.",
+      "db:seed (fixtures de dev) recusado em produção. Só o stack de teste/homologação define ALLOW_SEED=true; o deploy real da escola nunca carrega fixtures (#76).",
     );
   }
 

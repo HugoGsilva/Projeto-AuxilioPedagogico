@@ -1,6 +1,10 @@
 version: "3.8"
 
-# Ambiente de TESTE — valores fixos de propósito (não usar na escola em produção).
+# Ambiente de TESTE/HOMOLOGAÇÃO — valores fixos de propósito e fixtures fictícias
+# (usuários seed_*, alunos Ana Clara/Bruno, escola de exemplo). NÃO usar na escola.
+# Para o deploy real da escola use `portainer-stack.prod.yml` (sem ALLOW_SEED,
+# nasce só com a diretora + as perguntas padrão). Ver docs/deploy.md.
+#
 # Portainer: cole este arquivo e faça o deploy. Sem variáveis extras.
 # Login: diretor@escola.local / Dev@12345
 # (também ti@, pedagoga@, professora@escola.local — mesma senha)
